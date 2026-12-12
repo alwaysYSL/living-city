@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/fps_label.gd" id="1_fps"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+
+[sub_resource type="PlaneMesh" id="ground"]
+size = Vector2(200, 200)
+
+[sub_resource type="BoxMesh" id="building"]
+size = Vector3(10, 40, 10)
+
+[sub_resource type="StandardMaterial3D" id="bmat"]
+albedo_color = Color(0.62, 0.64, 0.68, 1)
+
+[node name="SmokeTest" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 30, 0)
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("ground")
+
+[node name="BuildingA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 20, -30)
+mesh = SubResource("building")
+surface_material_override/0 = SubResource("bmat")
+
+[node name="BuildingB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.5, 0, 0, 0, 1, 15, 30, -40)
+mesh = SubResource("building")
+surface_material_override/0 = SubResource("bmat")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 10)
+fov = 80.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="FPS" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 400.0
+offset_bottom = 48.0
+script = ExtResource("1_fps")

@@ -1,0 +1,11 @@
+# Godot
+.godot/
+/android/
+*.tmp
+
+# Build output
+/build/
+
+# Keystores (jangan pernah commit)
+*.keystore
+*.jks
