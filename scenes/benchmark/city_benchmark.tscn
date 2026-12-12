@@ -1,0 +1,172 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/benchmark/city_benchmark.gd" id="1_bench"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/ui/touch_controls.gd" id="3_touch"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/benchmark/benchmark_panel.gd" id="5_panel"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="6_inter"]
+[ext_resource type="Script" path="res://scripts/benchmark/street_lamp.gd" id="7_lamp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.36, 0.52, 0.75, 1)
+sky_horizon_color = Color(0.72, 0.76, 0.8, 1)
+ground_horizon_color = Color(0.72, 0.76, 0.8, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.8
+fog_enabled = true
+fog_light_color = Color(0.72, 0.76, 0.8, 1)
+fog_density = 0.004
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(2000, 2000)
+
+[sub_resource type="StandardMaterial3D" id="asphalt"]
+albedo_color = Color(0.18, 0.18, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(2000, 1, 2000)
+
+[sub_resource type="CylinderMesh" id="pole_mesh"]
+top_radius = 0.07
+bottom_radius = 0.09
+height = 4.5
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="pole_mat"]
+albedo_color = Color(0.25, 0.27, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="lamp_head_mesh"]
+size = Vector3(0.3, 0.15, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="lamp_head_mat"]
+albedo_color = Color(0.9, 0.85, 0.7, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.6, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="CylinderShape3D" id="pole_shape"]
+height = 4.5
+radius = 0.1
+
+[sub_resource type="BoxShape3D" id="lamp_interact_shape"]
+size = Vector3(0.6, 2, 0.6)
+
+[node name="CityBenchmark" type="Node3D"]
+script = ExtResource("1_bench")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 30, 0)
+directional_shadow_mode = 0
+directional_shadow_max_distance = 40.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+surface_material_override/0 = SubResource("asphalt")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("ground_shape")
+
+[node name="City" type="Node3D" parent="."]
+
+[node name="StreetLamp" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 7.2)
+script = ExtResource("7_lamp")
+
+[node name="Pole" type="MeshInstance3D" parent="StreetLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+mesh = SubResource("pole_mesh")
+surface_material_override/0 = SubResource("pole_mat")
+
+[node name="LampHead" type="MeshInstance3D" parent="StreetLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -0.2)
+mesh = SubResource("lamp_head_mesh")
+surface_material_override/0 = SubResource("lamp_head_mat")
+
+[node name="Light" type="OmniLight3D" parent="StreetLamp"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -0.2)
+visible = false
+light_color = Color(1, 0.85, 0.6, 1)
+light_energy = 2.0
+omni_range = 12.0
+
+[node name="PoleBody" type="StaticBody3D" parent="StreetLamp"]
+
+[node name="Collision" type="CollisionShape3D" parent="StreetLamp/PoleBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+shape = SubResource("pole_shape")
+
+[node name="Interactable" type="Area3D" parent="StreetLamp"]
+script = ExtResource("6_inter")
+prompt = "Nyalakan lampu"
+
+[node name="Collision" type="CollisionShape3D" parent="StreetLamp/Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("lamp_interact_shape")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_hud")
+
+[node name="PromptLabel" type="Label" parent="UI/HUD"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 30.0
+offset_right = 250.0
+offset_bottom = 70.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="TouchControls" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_touch")
+
+[node name="BenchmarkPanel" type="PanelContainer" parent="UI"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -340.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 12.0
+grow_horizontal = 0
+script = ExtResource("5_panel")
