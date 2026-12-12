@@ -4,7 +4,13 @@ First-person life simulator untuk Android. Godot 4.8, GDScript, renderer Compati
 
 ## Status
 
-Milestone 1 (Foundation). Main scene: `scenes/benchmark/city_benchmark.tscn`.
+Main scene: `scenes/world/aurelia_blockout.tscn`. Ini blockout kawasan MVP Aurelia City (Master Plan V2, ±300 × 300 m).
+
+- **Data peta**: `data/maps/aurelia_mvp_v2.json` berisi distrik, jalan, gang, zebra cross, gedung, landmark, ruang terbuka, dan pohon. Koordinatnya dalam meter: x = timur, y = selatan (di Godot y peta menjadi z).
+- **Builder** (`scripts/world/blockout_builder.gd`): membuat terrain dengan elevasi (`scripts/world/terrain_height.gd`), jalan dan gang, gedung dengan pola jendela per lantai (1 MultiMesh + 1 StaticBody per chunk 50 m), landmark berlabel, halte, parapet atap, pohon, dan dinding batas kawasan.
+- **Panel debug**: tombol "Ke: …" untuk pindah ke titik penting, termasuk atap apartemen.
+
+Scene benchmark Milestone 1 masih ada di `scenes/benchmark/city_benchmark.tscn`.
 
 - **Benchmark kota**: gedung kotak prosedural, 1 MultiMesh + 1 StaticBody per blok (culling per blok). Panel kanan atas: statistik (FPS, draw calls, primitif, VRAM/RAM) serta tombol jumlah blok, bayangan, skala render (100/75/50%), head bob, dan batas 30 FPS.
 - **First-person controller** (`scenes/player/player.tscn`): jalan 1.8 m/s, lari 5 m/s, lompat, head bob ringan, FOV 60° vertikal (sekitar 104° horizontal di layar 20:9).

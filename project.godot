@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Living City"
 config/version="0.0.1"
-run/main_scene="res://scenes/benchmark/city_benchmark.tscn"
+run/main_scene="res://scenes/world/aurelia_blockout.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 
 [autoload]

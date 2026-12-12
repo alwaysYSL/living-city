@@ -34,7 +34,12 @@ func _ready() -> void:
 	touch.player = player
 	hud.player = player
 	hud.touch_controls = touch
-	$UI/BenchmarkPanel.setup(self, player)
+	var panel: DebugPanel = $UI/DebugPanel
+	panel.setup(sun, player)
+	panel.add_button("Blok −", func() -> void: set_grid_radius(grid_radius - 1))
+	panel.add_button("Blok +", func() -> void: set_grid_radius(grid_radius + 1))
+	panel.stats_provider = func() -> Array[String]:
+		return ["Gedung %d | Blok %d" % [building_count, block_count]]
 
 	player.rotation.y = deg_to_rad(-135.0)
 	generate()
