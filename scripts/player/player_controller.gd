@@ -5,7 +5,7 @@ extends CharacterBody3D
 
 @export_group("Movement")
 @export var walk_speed: float = 1.8
-@export var sprint_speed: float = 4.0
+@export var sprint_speed: float = 5.0
 ## Seberapa cepat kecepatan mendekati target (lebih besar = lebih responsif).
 @export var acceleration: float = 10.0
 @export var jump_enabled: bool = true

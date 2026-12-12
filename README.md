@@ -7,7 +7,7 @@ First-person life simulator untuk Android. Godot 4.8, GDScript, renderer Compati
 Milestone 1 (Foundation). Main scene: `scenes/benchmark/city_benchmark.tscn`.
 
 - **Benchmark kota**: gedung kotak prosedural, 1 MultiMesh + 1 StaticBody per blok (culling per blok). Panel kanan atas: statistik (FPS, draw calls, primitif, VRAM/RAM) serta tombol jumlah blok, bayangan, skala render (100/75/50%), head bob, dan batas 30 FPS.
-- **First-person controller** (`scenes/player/player.tscn`): jalan 1.8 m/s, lari 4 m/s, lompat, head bob ringan, FOV 80.
+- **First-person controller** (`scenes/player/player.tscn`): jalan 1.8 m/s, lari 5 m/s, lompat, head bob ringan, FOV 60° vertikal (sekitar 104° horizontal di layar 20:9).
 - **Kontrol sentuh** (`scripts/ui/touch_controls.gd`): joystick dinamis di 40% kiri layar, geser kanan untuk melihat, tombol Interaksi / Lari (toggle) / Lompat. Keyboard WASD, Shift, Space, E untuk uji desktop.
 - **Interaksi**: raycast 2.5 m dari kamera ke `Interactable` (physics layer 2). Contoh: lampu jalan di dekat titik awal.
 
